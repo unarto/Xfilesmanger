@@ -17,11 +17,11 @@ permissions:
 
 jobs:
   release:
-    # Persistent self-hosted Mac mini (has the Android SDK).
-    runs-on: [self-hosted, macOS]
+    # Menggunakan GitHub-hosted runner standar
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           # Release notes are built from git history, which needs the commits and the version tags
           # a shallow clone leaves out.
@@ -45,7 +45,7 @@ jobs:
       # and shipping it alongside the APK would just confuse people. Grab it from the
       # run's artifacts when you need to push a Play build.
       - name: Upload AAB as build artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: XFiles-${{ github.run_number }}-play-bundle
           path: app/build/outputs/bundle/release/app-release.aab
@@ -138,7 +138,7 @@ jobs:
             "https://api.github.com/repos/${REPO}/git/refs/tags/nightly" || true
 
       - name: Publish release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v2
         with:
           token: ${{ github.token }}
           tag_name: ${{ steps.decide.outputs.tag }}
