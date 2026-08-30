@@ -1,0 +1,16 @@
+--- gradle/libs.versions.toml
++++ gradle/libs.versions.toml
+@@ -21,2 +21,4 @@
+ shizuku = "13.1.5"
++room = "2.6.1"
++ksp = "2.3.10-1.0.34"
+ 
+@@ -51,2 +53,5 @@
+ compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
++room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
++room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
++room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+ compose-ui = { group = "androidx.compose.ui", name = "ui" }
+@@ -83,2 +88,3 @@
+ shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
++ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

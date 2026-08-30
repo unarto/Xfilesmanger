@@ -1,0 +1,1 @@
+sed -i 's/suspend fun getFavorites(): List<FavoriteEntity>/suspend fun getFavorites(): List<FavoriteEntity>\n\n    @Query("SELECT * FROM " + StorageKeys.TABLE_FAVORITES + " ORDER BY displayOrder ASC")\n    fun getFavoritesFlow(): kotlinx.coroutines.flow.Flow<List<FavoriteEntity>>/g' app/src/main/java/app/local1st/files/core/prefs/SettingsDao.kt

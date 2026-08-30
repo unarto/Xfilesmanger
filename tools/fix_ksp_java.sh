@@ -1,0 +1,9 @@
+sed -i 's/suspend fun insertFavorites/@JvmSuppressWildcards\n    suspend fun insertFavorites/g' app/src/main/java/app/local1st/files/core/prefs/db.kt
+sed -i 's/suspend fun clearFavorites/@JvmSuppressWildcards\n    suspend fun clearFavorites/g' app/src/main/java/app/local1st/files/core/prefs/db.kt
+sed -i 's/suspend fun getFavorites/@JvmSuppressWildcards\n    suspend fun getFavorites/g' app/src/main/java/app/local1st/files/core/prefs/db.kt
+sed -i 's/suspend fun insertSessionDirectories/@JvmSuppressWildcards\n    suspend fun insertSessionDirectories/g' app/src/main/java/app/local1st/files/core/prefs/db.kt
+sed -i 's/suspend fun clearSessionDirectories/@JvmSuppressWildcards\n    suspend fun clearSessionDirectories/g' app/src/main/java/app/local1st/files/core/prefs/db.kt
+sed -i 's/suspend fun getSessionDirectories/@JvmSuppressWildcards\n    suspend fun getSessionDirectories/g' app/src/main/java/app/local1st/files/core/prefs/db.kt
+sed -i 's/suspend fun insertSessionRenderNodes/@JvmSuppressWildcards\n    suspend fun insertSessionRenderNodes/g' app/src/main/java/app/local1st/files/core/prefs/db.kt
+sed -i 's/suspend fun clearSessionRenderNodes/@JvmSuppressWildcards\n    suspend fun clearSessionRenderNodes/g' app/src/main/java/app/local1st/files/core/prefs/db.kt
+sed -i 's/suspend fun getSessionRenderNodes/@JvmSuppressWildcards\n    suspend fun getSessionRenderNodes/g' app/src/main/java/app/local1st/files/core/prefs/db.kt
