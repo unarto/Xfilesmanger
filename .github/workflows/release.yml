@@ -35,7 +35,9 @@ jobs:
           XFILES_KEYSTORE_PASSWORD: android
           XFILES_KEY_ALIAS: androiddebugkey
           XFILES_KEY_PASSWORD: android
-        run: ./gradlew :app:assembleRelease :app:bundleRelease -PbuildNumber=${{ github.run_number }} --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease :app:bundleRelease -PbuildNumber=${{ github.run_number }} --no-daemon
 
       # Not attached to the public release: the AAB is only useful for a Play upload,
       # and shipping it alongside the APK would just confuse people. Grab it from the
