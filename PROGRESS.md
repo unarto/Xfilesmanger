@@ -40,3 +40,10 @@
    - [x] Perbaikan pemanggilan `MMKV.defaultMMKV()!!` yang redundan karena sudah dijamin *non-null* pada dependensi MMKV terbaru.
    - [x] Pastikan konsistensi *key-value* dan pencegahan kesalahan pengetikan (*typo*).
    - [x] Validasi Build `assembleDebug` sukses.
+
+7. **Konfigurasi CI/CD Alur Kerja GitHub Actions (SELESAI)**
+   - [x] Konfigurasi runner `ubuntu-latest` dan `actions/setup-java@v4` (JDK 17).
+   - [x] Penambahan langkah pemberian izin eksekusi (`chmod +x gradlew`).
+   - [x] Penambahan langkah upload artifact APK (`Upload APK as build artifact`) ke GitHub Actions runs.
+   - [x] Penambahan upload file APK ke GitHub Releases otomatis.
+   - [x] Validasi alur kerja dan build `compile_applet` PASS.

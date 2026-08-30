@@ -27,6 +27,13 @@ jobs:
           # a shallow clone leaves out.
           fetch-depth: 0
 
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
       # APK goes to GitHub Releases for direct download; AAB is what Google Play accepts
       # (mandatory for new apps since 2021). Both come from the same signed build.
       - name: Build signed release APK + AAB
@@ -38,6 +45,15 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew :app:assembleRelease :app:bundleRelease -PbuildNumber=${{ github.run_number }} --no-daemon
+
+      # Upload APK as workflow build artifact for immediate download from the Actions run
+      - name: Upload APK as build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XFiles-${{ github.run_number }}-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 90
 
       # Not attached to the public release: the AAB is only useful for a Play upload,
       # and shipping it alongside the APK would just confuse people. Grab it from the
