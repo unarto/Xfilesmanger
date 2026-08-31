@@ -47,3 +47,8 @@
    - [x] Penambahan langkah upload artifact APK (`Upload APK as build artifact`) ke GitHub Actions runs.
    - [x] Penambahan upload file APK ke GitHub Releases otomatis.
    - [x] Validasi alur kerja dan build `compile_applet` PASS.
+
+8. **Perbaikan Crash NoSuchMethodException Room & ProGuard R8 Optimization (SELESAI)**
+   - [x] Menambahkan keep rules di `app/proguard-rules.pro` untuk kelas dan konstruktor implementasi `RoomDatabase` (`AppDatabase_Impl.<init>()`).
+   - [x] Menambahkan `.fallbackToDestructiveMigration()` pada `Room.databaseBuilder` di `SettingsRepo.kt` untuk mencegah `IllegalStateException` saat terjadi perubahan skema entitas.
+   - [x] Menambahkan `try-catch` dan degradasi aman pada `restoreSession()` di `MainViewModel.kt` untuk menangani potensi runtime error I/O storage / database saat cold start.

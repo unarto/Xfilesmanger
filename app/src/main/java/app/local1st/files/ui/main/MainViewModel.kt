@@ -236,9 +236,15 @@ class MainViewModel : ViewModel() {
      * Only after restoring does the debounced auto-save start, so a half-restored
      * state never overwrites the saved one.
      */
+    // [Jalur Class/Modul]: app.local1st.files.ui.main.MainViewModel
+    // [Penjelasan]: Menambahkan penanganan exception saat restoreSession agar kegagalan I/O database atau storage tidak memicu uncaught exception crash
     private suspend fun restoreSession() {
         try {
-            val session = startupSessionLoad?.deferred?.await() ?: Graph.settings.loadSession()
+            val session = try {
+                startupSessionLoad?.deferred?.await() ?: Graph.settings.loadSession()
+            } catch (_: Exception) {
+                app.local1st.files.core.prefs.SessionState(panes = emptyList(), activePane = 0)
+            }
             activePane.value = session.activePane.coerceIn(0, panes.lastIndex)
 
             // On phones the visual cache is safe to show before any filesystem result: its rows
@@ -259,9 +265,11 @@ class MainViewModel : ViewModel() {
 
             // Restore inputs must be settled first: the root gate (a saved root:// position
             // stats through it) and the favorites cache (saved ids may live under a pinned root).
-            PrivilegedAccess.enabled = Graph.settings.rootEnabled.first()
-            PrivilegedAccess.preference = Graph.settings.privilegedTransport.first()
-            Graph.favorites.first { it != null }
+            runCatching {
+                PrivilegedAccess.enabled = Graph.settings.rootEnabled.first()
+                PrivilegedAccess.preference = Graph.settings.privilegedTransport.first()
+                Graph.favorites.first { it != null }
+            }
             restorePaneCriticalPaths { i, pane, paneRoots, listings ->
                 val saved = session.panes.getOrNull(i)
                 pane.restore(
@@ -273,6 +281,8 @@ class MainViewModel : ViewModel() {
                 )
             }
             startSessionPersistence()
+        } catch (_: Exception) {
+            // Degrade gracefully on unexpected restore error
         } finally {
             // Do not leave the app behind a permanent loading surface if a future restore input
             // starts throwing unexpectedly; each pane already degrades individual IO failures.

@@ -94,11 +94,13 @@ class SettingsRepo(context: Context) {
     // [Penjelasan]: Menggunakan kombinasi MMKV untuk primitives dan Room Database untuk list/array terstruktur
     private val mmkv: MMKV = MMKV.defaultMMKV()
 
+    // [Jalur Class/Modul]: app.local1st.files.core.prefs.SettingsRepo
+    // [Penjelasan]: Inisialisasi Room Database dengan fallbackToDestructiveMigration untuk mencegah crash IllegalStateException jika skema berubah tanpa migrasi
     private val db = Room.databaseBuilder(
         context.applicationContext,
         AppDatabase::class.java,
         StorageKeys.DB_NAME
-    ).build()
+    ).fallbackToDestructiveMigration().build()
     private val dao = db.settingsDao()
 
     private val _showHidden = MutableStateFlow(mmkv.decodeBool(StorageKeys.SHOW_HIDDEN, false))

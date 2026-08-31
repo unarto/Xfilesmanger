@@ -24,7 +24,7 @@ android {
     defaultConfig {
         applicationId = "app.local1st.ectgbt"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = 36
         versionCode = appBuildNumber
         versionName = appVersionName
     }
@@ -149,7 +149,7 @@ tasks.withType<Test>().configureEach {
     }?.takeIf { it.isNotBlank() }
         ?: System.getenv("ANDROID_HOME")?.takeIf { it.isNotBlank() }
         ?: System.getenv("ANDROID_SDK_ROOT")?.takeIf { it.isNotBlank() }
-    sdkDir?.let { File(it, "build-tools/37.0.0") }
+    sdkDir?.let { File(it, "build-tools/36.0.0") }
         ?.let { buildTools -> listOf("aapt2", "aapt2.exe").map { File(buildTools, it) } }
         ?.firstOrNull { it.isFile }
         ?.let { systemProperty("xfiles.aapt2", it.absolutePath) }

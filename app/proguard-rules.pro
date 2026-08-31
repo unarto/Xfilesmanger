@@ -26,3 +26,19 @@
 
 # bundletool's embedded R8 is stripped from the shaded jar; D8DexMerger keeps referencing it.
 -dontwarn shadow.bundletool.com.android.tools.r8.**
+
+# [Jalur Class/Modul]: app/proguard-rules.pro
+# [Penjelasan]: Menjaga kelas dan konstruktor hasil generasi Room agar tidak di-strip atau diacak oleh R8/ProGuard yang menyebabkan NoSuchMethodException AppDatabase_Impl.<init>
+-keep class * extends androidx.room.RoomDatabase {
+    public <init>();
+    public *** *Dao(...);
+}
+-keep class app.local1st.files.core.prefs.**_Impl {
+    public <init>(...);
+    public <init>();
+}
+-keep @androidx.room.Dao interface * { *; }
+-keep @androidx.room.Database class * { *; }
+-keep class * extends androidx.room.RoomOpenHelper$Delegate {
+    public <init>(...);
+}
